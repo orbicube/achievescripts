@@ -11,7 +11,7 @@ class Memory:
 	def __init__(self):
 		self.game_state = game_state
 
- 		self.missions = Missions(0x833e10)
+		self.missions = Missions(0x833e10)
 
 
 class Missions(GameObject):
@@ -19,51 +19,54 @@ class Missions(GameObject):
 	def __init__(self, address):
 		super().__init__(address)
 
-		self.novice = Status(0x833e10)
-		self.intermediate = Status(0x833f04)
-		self.advanced = Status(0x833ff8)
+		self.tiers = [
+			self.Status(0x833e10),
+			self.Status(0x833f04),
+			self.Status(0x833ff8)
+		]
 
-		self.selected = Selected()
+		self.selected = self.Selected()
 
+	def __getitem__(self, index):
+		return self.tiers[index]
 
 	class Status:
 		def __init__(self, address):
 
-			self.missions = [Mission(address, i) for i in range(0, 15)]
+			self.missions = [self.Mission(address, i) for i in range(0, 15)]
 
 		def __getitem__(self, index):
 			return self.missions[index]
 
+		class Mission:
+			def __init__(self, address, number):
+				self.unlocked = self.get_bit(address, number)
+				self.completed = self.get_bit(address+2, number)
+				self.high_score = dword(address + (16 * (number + 1)))
 
-	class Mission:
-		def __init__(self, address, number):
-			self.unlocked = get_bit(address, number)
-			self.completed = get_bit(address+2, number)
-			self.high_score = dword(address + (16 * (number + 1)))
+			def get_bit(self, address, number):
 
-		def get_bit(address, number):
+				if number >= 8:
+					address += 1
+					number = number % 8
 
-			if number > 8:
-				address += 1
-				number = number % 8
-
-			match number:
-				case 0:
-					return bit0(address)
-				case 1:
-					return bit1(address)
-				case 2:
-					return bit2(address)
-				case 3:
-					return bit3(address)
-				case 4:
-					return bit4(address)
-				case 5:
-					return bit5(address)
-				case 6:
-					return bit6(address)
-				case 7:
-					return bit7(address)
+				match number:
+					case 0:
+						return bit0(address)
+					case 1:
+						return bit1(address)
+					case 2:
+						return bit2(address)
+					case 3:
+						return bit3(address)
+					case 4:
+						return bit4(address)
+					case 5:
+						return bit5(address)
+					case 6:
+						return bit6(address)
+					case 7:
+						return bit7(address)
 
 
 	class Selected:
