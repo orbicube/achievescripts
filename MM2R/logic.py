@@ -268,10 +268,8 @@ ach_flags = [ # ID, Badge, Title, Description, Points, Type, Flag Address, Map I
 		4, None, bit7(0x0019e933), maps["Trader Camp (Wind Farm)"], None),
 	(625276, 714671, "Stablizing Succor", "After finding the Combotron for Anri in Taisha, give her some Atomic Stabilizer to heal her child",
 		4, None, bit4(0x0019ea36), maps["Taisha Residential Building 3F"], [(bit6(0x0019e94f), True)]),
-	(625277, 714672, "Loch Locusts", "Clear the pleague of Aqua Walkers near Helmets island for the salvager in Isalporto",
+	(625277, 714672, "Loch Locusts", "Clear the plague of Aqua Walkers near Helmets island for the salvager in Isalporto",
 		5, None, bit2(0x0019e93f), maps["Islaporto Salvage"], None),
-	(625278, 714675, "Shooting Blanks", "Settle the duel between Marco and Izu in Swan with neither dying",
-		3, AchievementType.MISSABLE, bit2(0x0019e944), maps["Swan Inside"], [(bit0(0x0019ea1f), False)]),
 	(625279, 714676, "The Master of Unlocking", "After acquiring the Lock Hacker, use it to open every lock in the world",
 		5, None, bit1(0x0019e94d), None, [(bit3(0x0019e94d), True)]),
 	(625280, 714678, "None of My Business", "Free the man stuck in a closet in the Delta Rio apartments",
@@ -329,7 +327,7 @@ ach_flags = [ # ID, Badge, Title, Description, Points, Type, Flag Address, Map I
 	(625512, 714753, "Bustling Suburb", "Rebuild the second building in Mado",
 		4, None, bit7(0x0019e951), maps["Mado"], None),
 	(625513, 714754, "Practically a Metropolis", "Rebuild the third building in Mado",
-		5, None, bit6(0x0019ea3c), maps["Mado"], None),
+		5, None, bit6(0x0019ea3c), maps["Mado"], [(bit7(0x0019ea3c), True)]),
 	(625514, 714755, "Worth the Wait", "Hold the wrestler's spot in line at the rebuilt Mado Pharmacy",
 		1, None, bit7(0x0019e953), maps["Mado Pharmacy"], None),
 	(625515, 714756, "Back to School", 'Complete both combat lessons in the rebuilt Mado School, earning the title of "Super Adult"',
@@ -337,7 +335,7 @@ ach_flags = [ # ID, Badge, Title, Description, Points, Type, Flag Address, Map I
 	(625516, 714757, "Long Lost Libations", "Sell 10 bottles of vintage liquor to the rebuilt Mado Bar",
 		2, None, bit5(0x0019e953), maps["Mado Bar"], None),
 	(625517, 714758, "Skittish Customer", "Deliver a package from Smith in the rebuilt Mado Bar to the Human Village",
-		2, None, bit2(0x0019e933), maps["Human Village"], None),
+		2, None, bit2(0x0019e933), maps["Human Village Outside"], None),
 	(625518, 714759, "Sin City", "Repair all machines in the rebuilt Mado Casino",
 		4, None, bit3(0x0019e91b), maps["Mado Casino"], None),
 ]
@@ -388,6 +386,30 @@ ach_allie.add_alt(dialogue_logic(0x26f8, 0x26fa, Region.EN))
 ach_allie.add_alt(dialogue_logic(0x16d8, 0x16da, Region.JP))
 ach_set.add_achievement(ach_allie)
 
+ach_duel = Achievement(id=625278, badge=714675, title="Shooting Blanks",
+	description="Settle the duel between Marco and Izu in Swan with neither dying",
+	points=3, type=AchievementType.MISSABLE)
+ach_duel.add_core([
+	IN_OVERWORLD,
+	SAVE_PROTECTION,
+	mem.current_map == maps["Swan Inside"],
+	delta(bit2(0x0019e944)) == value(0),
+	bit2(0x0019e944) == value(1)
+])
+ach_duel.add_alt([
+	bit0(0x0019ea1f) == value(0),
+	bit1(0x0019ea1f) == value(1)
+])
+ach_duel.add_alt([
+	bit0(0x0019ea1f) == value(1),
+	bit1(0x0019ea1f) == value(0)
+])
+ach_duel.add_alt([
+	bit0(0x0019ea1f) == value(0),
+	bit1(0x0019ea1f) == value(0)
+])
+ach_set.add_achievement(ach_duel)
+
 ## Enemy Bounties
 bounty_types = []
 ach_bounties = [ # ID, Badge, Title, Description, Points, Type, Name, Map
@@ -418,7 +440,7 @@ ach_bounties = [ # ID, Badge, Title, Description, Points, Type, Name, Map
 	(625305, 714673, "Totally Turtle! Totally Party", "Defeat the Total Turtle in the waters west of Islaporto",
 		5, None, "Total Turtle", maps["Overworld"]),
 	(625306, 714681, "Broken RNG", "Defeat the Vile Vendor within the Vending Paradise",
-		10, None, "Vile Vendor", maps["Vending Paradise Inside"]),
+		10, None, "Vile Vendor", (maps["Vending Paradise"], maps["Vending Paradise Inside"])),
 	(625307, 714682, "Ethereal Eviction", "Defeat the ghost haunting hotel Nadir",
 		10, None, "Nadir Ghost", tuple(range(0x167, 0x176))),
 	(625308, 714688, "Freak: Matched", "Defeat Groween in the depths of Freak Island",
@@ -522,10 +544,11 @@ for ach_id, badge, title, desc, points, hunts_req in ach_hunts:
 ###################
 ## Monster Database
 ach_database = [ # ID, Badge, Title, Description, Points, Type, Threshold
-	(625326, 714745, "Research Assistant", "25%", 5, None, 120),
-	(625327, 714746, "Adept Biographer", "50%", 10, None, 242),
-	(625328, 714747, "Comprehensive Taxonomist", "99%", 50, AchievementType.MISSABLE, 488)
+	(625326, 714745, "Research Assistant", "25%", 5, None, 103),
+	(625327, 714746, "Adept Biographer", "50%", 10, None, 206),
+	(625328, 714747, "Comprehensive Taxonomist", "99%", 50, AchievementType.MISSABLE, 407)
 ]
+
 for ach_id, badge, title, desc, points, ach_type, threshold in ach_database:
 	ach = Achievement(id=ach_id, badge=badge, title=title, type=ach_type,
 		description=f"Fill {desc} of the monster database", points=points)
@@ -750,11 +773,12 @@ challenge_fog = Achievement(id=625519, badge=714716, title="Cryptid Sighting",
 	points=25, type=AchievementType.MISSABLE)
 challenge_fog.add_core([
 	reset_if(mem.current_map >= 0xfffe),
-	mem.current_map == maps["Mundane Ruins (Rain Valley)"],
 	IN_COMBAT,
+	and_next(mem.current_map == maps["Mundane Ruins (Rain Valley)"]),
 	and_next(mem.enemies[0]["ID"] == value(0x7)),
 	and_next(delta(mem.enemies[0]["HP"]) > value(0)),
 	(mem.enemies[0]["HP"] == value(0)).with_hits(1),
+	and_next(mem.current_map == maps["Mundane Ruins (Rain Valley)"]),
 	and_next(mem.enemies[0]["ID"] == value(0x165)),
 	and_next(delta(mem.enemies[0]["HP"]) > value(0)),
 	(mem.enemies[0]["HP"] == value(0)).with_hits(1),
@@ -822,8 +846,6 @@ for ach_id, badge, title, desc, points, threshold, title_bit in ach_kills:
 	ach = Achievement(id=ach_id, badge=badge, title=title, description=desc, points=points, type=None) 
 	ach.add_core([
 		IN_COMBAT,
-		delta(title_bit) == value(0),
-		title_bit == value(1),
 		delta(mem.kills) < threshold,
 		mem.kills >= threshold
 	])
@@ -1129,8 +1151,6 @@ ach_metaldetector = Achievement(id=625551, badge=714769, title="All That Glitter
 ach_metaldetector.add_core([
 	IN_OVERWORLD,
 	measured_if(SAVE_PROTECTION),
-	delta(bit3(0x0019e75e)) == value(0),
-	bit3(0x0019e75e) == value(1),
 	delta(mem.detector_count) < value(100),
 	measured(mem.detector_count >= value(100)),
 	measured_if(mem.detector_count > delta(mem.detector_count))
@@ -1143,8 +1163,6 @@ ach_shellcraft = Achievement(id=625552, badge=714770, title="World of Shellcraft
 ach_shellcraft.add_core([
 	IN_OVERWORLD,
 	measured_if(SAVE_PROTECTION),
-	delta(bit1(0x0019e75e)) == value(0),
-	bit1(0x0019e75e) == value(1),
 	remember(delta(mem.shell_count) / value(2)),
 	recall() == value(99),
 	remember(mem.shell_count / value(2)),
@@ -1172,8 +1190,6 @@ ach_furniture.add_core([
 	#pause_if(~SAVE_PROTECTION),
 	IN_OVERWORLD,
 	measured_if(SAVE_PROTECTION),
-	delta(bit5(0x0019e75e)) == value(0),
-	bit5(0x0019e75e) == value(1),
 	remember(delta(mem.furniture_bought) / value(2)),
 	recall() < value(100000),
 	remember(mem.furniture_bought / value(2)),
@@ -1202,8 +1218,6 @@ ach_rental.add_core([
 	#pause_if(~SAVE_PROTECTION),
 	measured_if(SAVE_PROTECTION),
 	bit6(0x0019e75f) == value(1),
-	delta(bit5(0x0019e75f)) == value(0),
-	bit5(0x0019e75f) == value(1),
 	remember(delta(mem.rental_fees) * value(2)),
 	recall() < value(10000),
 	remember(mem.rental_fees * value(2)),
