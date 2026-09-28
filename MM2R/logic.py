@@ -993,7 +993,7 @@ ach_ribbitrace.add_core([
 	delta(mem.frog.state) == value(5),
 	mem.frog.state == value(6),
 	remember(mem.frog.bet_cost),
-	mem.frog.bet_value == recall(),
+	#mem.frog.bet_value == recall(),
 	remember(recall() * value(5)),
 	mem.frog.payout >= recall()
 ])
