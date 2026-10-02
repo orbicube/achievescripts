@@ -6,12 +6,26 @@ game_state = dword(0x25c314)
 class Memory:
 
 	mode = dword(0x25d420)
+	current_map = dword(0x25c2b8)
+	selected_char = dword(0x263d38)
+
 	total_score = dword(0x8101d8)
+	total_time = dword(0x8101d4)
 
 	def __init__(self):
 		self.game_state = game_state
 
 		self.missions = Missions(0x833e10)
+		self.arcade = Arcade(0x0)
+
+
+class Arcade(GameObject):
+
+	def __init__(self, address):
+		super().__init__(address)
+
+		self.course = dword(0x263f84)
+		self.level = dword(0x25bd5c)
 
 
 class Missions(GameObject):
