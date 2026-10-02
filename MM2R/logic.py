@@ -300,8 +300,6 @@ ach_flags = [ # ID, Badge, Title, Description, Points, Type, Flag Address, Map I
 		3, None, bit5(0x0019e94b), maps["Moro Poco 3F"], None),
 	(625499, 714703, "Look Around You", "Repair Michael inside Devil Island, then find eight Space Parts using his scanner",
 		4, None, bit0(0x0019e934), maps["Overworld"], None),
-	(625500, 714704, "Comfort at What Cost?", "Complete all three of Hyde's escalating requests to alleviate his suffering at the Staff Housing",
-		10, AchievementType.MISSABLE, bit6(0x0019e938), maps["Staff Housing"], None),
 	(625501, 714705, "Radical Radish Remedies", "Fulfil Dan's third and final request to help Cecile's illness",
 		5, None, bit1(0x0019e923), maps["Islaporto Sewers"], None),
 	(625502, 714708, "No Rehabilitation, Only Revolution", "Defeat the warden of Deathcruz, liberating the prison town",
@@ -409,6 +407,25 @@ ach_duel.add_alt([
 	bit1(0x0019ea1f) == value(0)
 ])
 ach_set.add_achievement(ach_duel)
+
+ach_hyde = Achievement(id=625500, badge=714704, title="Comfort at What Cost?",
+	description="Alleviate Hyde's suffering at Staff Housing",
+	points=4, type=AchievementType.MISSABLE)
+ach_hyde.add_core([
+	IN_OVERWORLD,
+	SAVE_PROTECTION,
+	mem.current_map == maps["Staff Housing"]
+])
+ach_hyde.add_alt([
+	delta(bit6(0x0019e938)) == value(0),
+	bit6(0x0019e938) == value(1)
+])
+ach_hyde.add_alt([
+	delta(bit4(0x0019e938)) == value(0),
+	bit4(0x0019e938) == value(1)
+])
+ach_set.add_achievement(ach_hyde)
+
 
 ## Enemy Bounties
 bounty_types = []
@@ -608,7 +625,7 @@ for ach_id, badge, title, desc, points, char, map_id in ach_chars_animal:
 		add_maps(map_id)
 	])
 
-	for i in range(9, 15):
+	for i in range(3, 15):
 		ach.add_alt([
 			mem.chars[i].portrait == char,
 			delta(mem.chars[i].available) == value(0),
