@@ -72,6 +72,7 @@ class Memory:
 		self.enemies = []
 		for i in range(0x001ab5cc, 0x001abc69, 188):
 			enemy = {
+				"Dead": byte(i+0x8),
 				"Status": [byte(i+0x9), byte(i+0xa)],
 				"ID": word(i+0x44),
 				"HP": dword(i+0x4c)

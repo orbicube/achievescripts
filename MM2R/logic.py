@@ -142,17 +142,17 @@ def combat_logic(map_ids: tuple|int, enemies: tuple|int):
 			logic.append(mem.enemies[i]["ID"] == value(enemies[i]))
 
 		for i in range(0, len(enemies)):
-			logic.append(or_next(delta(mem.enemies[i]["HP"]) > value(0)))
-		logic[-1] = (delta(mem.enemies[i]["HP"]) > value(0))
+			logic.append(or_next(delta(mem.enemies[i]["Dead"]) == value(0)))
+		logic[-1] = (delta(mem.enemies[i]["Dead"]) == value(0))
 
 		for i in range(0, len(enemies)):
-			logic.append(mem.enemies[i]["HP"] == value(0))
+			logic.append(mem.enemies[i]["Dead"] == value(1))
 
 	else:
 		logic.extend([
 			mem.enemies[0]["ID"] == value(enemies),
-			delta(mem.enemies[0]["HP"]) > value(0),
-			mem.enemies[0]["HP"] == value(0)
+			delta(mem.enemies[0]["Dead"]) == value(0),
+			mem.enemies[0]["Dead"] == value(1)
 		])
 
 	return logic
@@ -793,12 +793,13 @@ challenge_fog.add_core([
 	IN_COMBAT,
 	and_next(mem.current_map == maps["Mundane Ruins (Rain Valley)"]),
 	and_next(mem.enemies[0]["ID"] == value(0x7)),
-	and_next(delta(mem.enemies[0]["HP"]) > value(0)),
-	(mem.enemies[0]["HP"] == value(0)).with_hits(1),
+	and_next(delta(mem.enemies[0]["Dead"]) == value(0)),
+	(mem.enemies[0]["Dead"] == value(1)).with_hits(1),
+	and_next(mem.bounties["Mothershipsaurus"] == value(1)),
 	and_next(mem.current_map == maps["Mundane Ruins (Rain Valley)"]),
 	and_next(mem.enemies[0]["ID"] == value(0x165)),
-	and_next(delta(mem.enemies[0]["HP"]) > value(0)),
-	(mem.enemies[0]["HP"] == value(0)).with_hits(1),
+	and_next(delta(mem.enemies[0]["Dead"]) == value(0)),
+	(mem.enemies[0]["Dead"] == value(1)).with_hits(1),
 ])
 ach_set.add_achievement(challenge_fog)
 
@@ -821,7 +822,7 @@ ach_set.add_achievement(challenge_ted)
 progression_vlad = Achievement(id=625353, badge=714724, title="Vlad Vanquisher",
 	description="Defeat Vlad, ridding the world of the Bias menace",
 	points=25, type=AchievementType.WIN_CONDITION)
-progression_vlad.add_core(combat_logic(maps["Bias City B7F (Final Boss)"], 0x173))
+progression_vlad.add_core(combat_logic(maps["Bias City B7F (Final Boss)"], 0x19e))
 ach_set.add_achievement(progression_vlad)
 
 challenge_vlad = Achievement(id=625354, badge=714723, title="No Camping Within City Limits",
@@ -830,14 +831,14 @@ challenge_vlad = Achievement(id=625354, badge=714723, title="No Camping Within C
 challenge_vlad.add_core(add_maps(maps["Bias City B7F (Final Boss)"]))
 challenge_vlad.add_core(
 	(mem.enemies[0]["ID"] == value(0x172)) &
-	(delta(mem.enemies[0]["HP"]) > value(0)) &
-	(mem.enemies[0]["HP"] == value(0)).with_hits(1)
+	(delta(mem.enemies[0]["Dead"]) == value(0)) &
+	(mem.enemies[0]["Dead"] == value(1)).with_hits(1)
 )
 # We only want the achievement to prime when it could be affected by player action
 challenge_vlad.add_core(
-	(mem.enemies[0]["ID"] == value(0x173)) &
-	(delta(mem.enemies[0]["HP"]) > value(0)) &
-	(trigger(mem.enemies[0]["HP"] == value(0)).with_hits(1))
+	(mem.enemies[0]["ID"] == value(0x19e)) &
+	(delta(mem.enemies[0]["Dead"]) == value(0)) &
+	(trigger(mem.enemies[0]["Dead"] == value(0)).with_hits(1))
 )
 for i in range(0, 4):
 	challenge_vlad.add_core([
