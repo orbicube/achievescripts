@@ -145,6 +145,9 @@ class Character(GameObject):
 		self.deaths = self.offset(0xc6, word)
 		self.score = self.offset(0xc8, word)
 		self.medals = self.offset(0xb2, word)
+		self.effects = {
+			"Rocket Jump": self.offset(0x4d0, byte)
+		}
 
 		self.status = {
 			"+1": self.offset(0x4b4, bit0),

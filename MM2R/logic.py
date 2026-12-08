@@ -204,7 +204,7 @@ ach_flags = [ # ID, Badge, Title, Description, Points, Type, Flag Address, Map I
 		3, None, bit5(0x0019e949), maps["Hatoba Ferry Terminal"], None),
 	(625245, 714618, "Them!", "Rescue Moriniu from Adam Ant's captivity after he gets abducted collecting wood for Mado's new building",
 		3, AchievementType.MISSABLE, bit7(0x0019e922), maps["Forest Watchtower"], None),
-	(625246, 714621, "Improvised Explosive Dandelion", "Bring Sakae at the Trader Camp north of Hatoba his Bombdelion Fluff, receiving a supply of explosives",
+	(625246, 714621, "Improvised Explosive Dandelion", "Bring Sakae at the Trader Camp north of Hatoba her Bombdelion Fluff, receiving a supply of explosives",
 		3, None, bit3(0x0019e946), maps["Trader Camp (Bombdelion) Tent"], None),
 	(625247, 714622, "Towards Sanctuary", "Escort the traders safely from Hatoba to Azusa",
 		3, None, bit2(0x0019e931), maps["Azusa Bottom"], None),
@@ -240,7 +240,7 @@ ach_flags = [ # ID, Badge, Title, Description, Points, Type, Flag Address, Map I
 		5, None, bit5(0x0019e943), maps["Hatoba Bar"], None),
 	(625262, 714650, "I've Lost My Mojo!", "Return Kenzie's macho extract that was stolen from him near Salon du Princess",
 		3, AchievementType.MISSABLE, bit0(0x0019e931), maps["Overworld"], None),
-	(625263, 714652, "Petrochemical Potential", "Deliver Oiholotoxin to the doctor in Isalporto, gaining access to an endless supply of medication",
+	(625263, 714652, "Petrochemical Potential", "Deliver Oiholotoxin to the doctor in Islaporto, gaining access to an endless supply of medication",
 		2, None, bit4(0x0019e9d6), maps["Islaporto Hospital"], None),
 	(625264, 714653, "Am I Me?", "Help Danny in Islaporto eliminate his clones",
 		3, None, bit6(0x0019e94c), maps["Islaporto"], None),
@@ -268,7 +268,7 @@ ach_flags = [ # ID, Badge, Title, Description, Points, Type, Flag Address, Map I
 		4, None, bit7(0x0019e933), maps["Trader Camp (Wind Farm)"], None),
 	(625276, 714671, "Stablizing Succor", "After finding the Combotron for Anri in Taisha, give her some Atomic Stabilizer to heal her child",
 		4, None, bit4(0x0019ea36), maps["Taisha Residential Building 3F"], [(bit6(0x0019e94f), True)]),
-	(625277, 714672, "Loch Locusts", "Clear the plague of Aqua Walkers near Helmets island for the salvager in Isalporto",
+	(625277, 714672, "Loch Locusts", "Clear the plague of Aqua Walkers near Helmets Island for the salvager in Islaporto",
 		5, None, bit2(0x0019e93f), maps["Islaporto Salvage"], None),
 	(625279, 714676, "The Master of Unlocking", "After acquiring the Lock Hacker, use it to open every lock in the world",
 		5, None, bit1(0x0019e94d), None, [(bit3(0x0019e94d), True)]),
@@ -626,8 +626,19 @@ for ach_id, badge, title, desc, points, char, map_id in ach_chars_animal:
 	])
 
 	for i in range(3, 15):
+		# Money Eaters can have one of three portrait values depending on the variant even though the portrait is the same
+		if char == 0x13:
+			logic = [
+				or_next(mem.chars[i].portrait == char),
+				or_next(mem.chars[i].portrait == char + 1),
+				mem.chars[i].portrait == char + 2,
+			]
+		else:
+			logic = mem.chars[i].portrait == char
+
+
 		ach.add_alt([
-			mem.chars[i].portrait == char,
+			logic,
 			delta(mem.chars[i].available) == value(0),
 			mem.chars[i].available == value(1)
 		])
@@ -874,8 +885,8 @@ challenge_kills = Achievement(id=625358, badge=714751, title="They Just Keep Com
 	description="Defeat 30 enemies in a single combat encounter", points=5)
 challenge_kills.add_core([
 	reset_if(mem.game_state != value(2)),
-	add_source(mem.kills - delta(mem.kills)),
-	add_hits(mem.kills > delta(mem.kills)),
+	remember(mem.kills - delta(mem.kills)),
+	[[add_hits(recall() == value(i))] * i for i in range(1,11)],
 	always_false().with_hits(30)
 ])
 ach_set.add_achievement(challenge_kills)

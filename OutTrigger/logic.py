@@ -79,10 +79,10 @@ ARCADE_COMPLETE = [
 
 # Arcade completion
 ach_arcade = [ # ID, Badge, Name, Points, Course
-	(654080, 0, "Counter-Terrorism 101", 2, 0),
-	(654081, 0, "Practical Exam", 3, 1),
-	(654082, 0, "Live Fire Legwork", 5, 2),
-	(654083, 0, "Ready for the Real World", 10, 3)
+	(654080, 751064, "Counter-Terrorism 101", 3, 0),
+	(654081, 751066, "Practical Exam", 4, 1),
+	(654082, 751068, "Live Fire Legwork", 5, 2),
+	(654083, 751070, "Ready for the Real World", 10, 3)
 ]
 for id, badge, title, points, course in ach_arcade:
 	ach = Achievement(id=id, badge=badge, title=title,
@@ -100,7 +100,7 @@ for id, badge, title, points, course in ach_arcade:
 	ach_set.add_achievement(ach)
 
 # Arcade challenges
-challenge_arcade_prep = Achievement(id=654084, badge=0, points=5, type=None,
+challenge_arcade_prep = Achievement(id=654084, badge=751063, points=5, type=None,
 	title="Cram Sesssion",
 	description=("Complete the Preparatory course in Arcade mode in less than"
 		" 1 minute 40 seconds on Normal difficulty or higher"))
@@ -114,7 +114,7 @@ challenge_arcade_prep.add_core([
 ])
 ach_set.add_achievement(challenge_arcade_prep)
 
-challenge_arcade_novice = Achievement(id=654085, badge=0, points=10, type=None,
+challenge_arcade_novice = Achievement(id=654085, badge=751065, points=10, type=None,
 	title="Marksmanship",
 	description=("Complete the Novice course in Arcade mode while "
 		"firing no more than 80 shots on Normal difficulty or higher"))
@@ -162,7 +162,7 @@ challenge_arcade_novice.add_alt([
 ])
 ach_set.add_achievement(challenge_arcade_novice)
 
-challenge_arcade_intermediate = Achievement(id=654086, badge=0, points=10, type=None,
+challenge_arcade_intermediate = Achievement(id=654086, badge=751067, points=10, type=None,
 	title="Hazing Ritual",
 	description=("Complete the Intermediate course in Arcade mode without "
 		"dying or using a continue on Normal difficulty or higher"))
@@ -180,7 +180,7 @@ challenge_arcade_intermediate.add_core([
 ])
 ach_set.add_achievement(challenge_arcade_intermediate)
 
-challenge_arcade_advanced = Achievement(id=654087, badge=0, points=25, type=None,
+challenge_arcade_advanced = Achievement(id=654087, badge=751069, points=25, type=None,
 	title="Graduating with Honors",
 	description=("Complete the Advanced course in Arcade mode with "
 		"a score of 400,000 or higher on Normal difficulty or higher"))
@@ -226,15 +226,15 @@ def mission_complete(tier: Optional[int],
 	return logic
 
 ach_missions = [ # ID, Badge, Name, Points, Type, Tier, Missions
-	(654088, 0, "Fundamental Functions", 2, 0, range(0,5)),
-	(654089, 0, "Warming Up", 3, 0, range(5,10)),
-	(654090, 0, "Earn Your Promotion", 4, 0, range(10,15)),
-	(654091, 0, "Extra Responsibilities", 4,	1, range(0,5)),
-	(654092, 0, "Trouble in Terrorist Territory", 5, 1, range(5,10)),
-	(654093, 0, "Impeccable Intermediary", 5, 1, range(10,15)),
-	(654094, 0, "Into the Big Leagues", 5, 2, range(0,5)),
-	(654095, 0, "Advanced Ascension", 10, 2, range(5,10)),
-	(654117, 0, "A Safer World, Thanks to You", 10, 2, range(10,15))
+	(654088, 751072, "Fundamental Functions", 3, 0, range(0,5)),
+	(654089, 751075, "Warming Up", 3, 0, range(5,10)),
+	(654090, 751077, "Earn Your Promotion", 4, 0, range(10,15)),
+	(654091, 751079, "Extra Responsibilities", 4, 1, range(0,5)),
+	(654092, 751082, "Trouble in Terrorist Territory", 5, 1, range(5,10)),
+	(654093, 751085, "Impeccable Intermediary", 5, 1, range(10,15)),
+	(654094, 751087, "Into the Big Leagues", 5, 2, range(0,5)),
+	(654095, 751090, "Advanced Ascension", 10, 2, range(5,10)),
+	(654117, 751096, "A Safer World, Thanks to You", 10, 2, range(10,15))
 ]
 for id, badge, title, points, tier, missions in ach_missions:
 	ach = Achievement(id=id, badge=badge, title=title,
@@ -263,45 +263,45 @@ for id, badge, title, points, tier, missions in ach_missions:
 	ach_set.add_achievement(ach)
 
 # Mission Challenges
-ach_mission_novice4 = Achievement(id=654096, badge=0, points=5,
+ach_mission_novice4 = Achievement(id=654096, badge=751071, points=5,
 	title="Daredevil's Display",
-	description="Complete Novice mission 4 with a score of 25,000 or higher")
+	description="Complete Novice Mission 4 with a score of 25,000 or higher")
 ach_mission_novice4.add_core(mission_complete(0, 3))
 ach_mission_novice4.add_core([
 	mem.total_score >= value(25000)
 ])
 ach_set.add_achievement(ach_mission_novice4)
 
-ach_mission_novice6 = Achievement(id=654097, badge=0, points=4,
+ach_mission_novice6 = Achievement(id=654097, badge=751073, points=4,
 	title="Going for Gold",
-	description="Complete Novice mission 6 in less than 12 seconds")
+	description="Complete Novice Mission 6 in less than 12 seconds")
 ach_mission_novice6.add_core(mission_complete(0, 5))
 ach_mission_novice6.add_core([
 	mem.current_time < value(720)
 ])
 ach_set.add_achievement(ach_mission_novice6)
 
-ach_mission_novice10 = Achievement(id=654098, badge=0, points=4,
+ach_mission_novice10 = Achievement(id=654098, badge=751074, points=4,
 	title="Stoking the Flames",
-	description="Complete Novice mission 10 without dropping a combo")
+	description="Complete Novice Mission 10 with a 10x combo")
 ach_mission_novice10.add_core(mission_complete(0, 9))
 ach_mission_novice10.add_core([
 	player_char_data(mem.offsets["Combo"], Size.DWORD) == value(10)
 ])
 ach_set.add_achievement(ach_mission_novice10)
 
-ach_mission_novice13 = Achievement(id=654099, badge=0, points=5,
+ach_mission_novice13 = Achievement(id=654099, badge=751076, points=5,
 	title="Pubstomping",
-	description="Complete Novice mission 13 with your team at 60 points or more")
+	description="Complete Novice Mission 13 with your team at 60 points or more")
 ach_mission_novice13.add_core(mission_complete(0, 12))
 ach_mission_novice13.add_core([
 	mem.match.scores_slot[0] >= value(60)
 ])
 ach_set.add_achievement(ach_mission_novice13)
 
-ach_mission_inter4 = Achievement(id=654100, badge=0, points=10,
+ach_mission_inter4 = Achievement(id=654100, badge=751078, points=10,
 	title="Putting Your Body on the Line",
-	description="Complete Intermediate mission 4 without firing a weapon")
+	description="Complete Intermediate Mission 4 without firing a weapon")
 ach_mission_inter4.add_core(mission_complete(1, 3, True))
 ach_mission_inter4.add_core([
 	reset_if(player_weapon_data(mem.offsets["Shots"]["Primary"]) > value(0)),
@@ -309,20 +309,20 @@ ach_mission_inter4.add_core([
 ])
 ach_set.add_achievement(ach_mission_inter4)
 
-ach_mission_inter6 = Achievement(id=654935, badge=0, points=5,
-	title="Freighthopping",
-	description="Complete Intermediate mission 6 while only scoring points on top of or above the trains")
-ach_mission_inter6.add_core(mission_complete(1, 5, True))
-ach_mission_inter6.add_core([
-		remember(delta(player_char_data(mem.offsets["Score"]))),
-		and_next(player_pos_data("Y") < value(4.5)),
-		reset_if(player_char_data(mem.offsets["Score"]) > recall())
-])
-ach_set.add_achievement(ach_mission_inter6)
+# ach_mission_inter6 = Achievement(id=654935, badge=0, points=5,
+# 	title="Freighthopping",
+# 	description="Complete Intermediate mission 6 while only scoring points on top of or above the trains")
+# ach_mission_inter6.add_core(mission_complete(1, 5, True))
+# ach_mission_inter6.add_core([
+# 		remember(delta(player_char_data(mem.offsets["Score"]))),
+# 		and_next(player_pos_data("Y") < value(4.5)),
+# 		reset_if(player_char_data(mem.offsets["Score"]) > recall())
+# ])
+# ach_set.add_achievement(ach_mission_inter6)
 
-ach_mission_inter7 = Achievement(id=654101, badge=0, points=5,
+ach_mission_inter7 = Achievement(id=654101, badge=751080, points=5,
 	title="Litterbug",
-	description="Complete Intermediate mission 7 while using only grenades")
+	description="Complete Intermediate Mission 7 while using only grenades")
 ach_mission_inter7.add_core(mission_complete(1, 6, True))
 ach_mission_inter7.add_core([
 	reset_if(player_weapon_data(mem.offsets["Shots"]["Primary"]) > value(0)),
@@ -331,9 +331,9 @@ ach_mission_inter7.add_core([
 ])
 ach_set.add_achievement(ach_mission_inter7)
 
-ach_mission_inter10 = Achievement(id=654102, badge=0, points=5,
+ach_mission_inter10 = Achievement(id=654102, badge=751081, points=5,
 	title="Tight Deadline",
-	description="Complete Intermediate mission 10 while collecting 5 or fewer time extensions")
+	description="Complete Intermediate Mission 10 while collecting 5 or fewer time extensions")
 ach_mission_inter10.add_core(mission_complete(1, 9, True))
 ach_mission_inter10.add_core([
 	reset_next_if(mem.game_state == value(0x2a)),
@@ -343,9 +343,9 @@ ach_mission_inter10.add_core([
 ])
 ach_set.add_achievement(ach_mission_inter10)
 
-ach_mission_inter12 = Achievement(id=654103, badge=0, points=5,
+ach_mission_inter12 = Achievement(id=654103, badge=751083, points=5,
 	title="Rush Hour",
-	description="Complete Intermediate mission 12 without taking damage in less than 20 seconds")
+	description="Complete Intermediate Mission 12 without taking damage in less than 20 seconds")
 ach_mission_inter12.add_core(mission_complete(1, 11, True))
 ach_mission_inter12.add_core([
 	reset_if(mem.current_time >= value(1200)),
@@ -354,18 +354,18 @@ ach_mission_inter12.add_core([
 ])
 ach_set.add_achievement(ach_mission_inter12)
 
-ach_mission_inter15 = Achievement(id=654104, badge=0, points=5,
+ach_mission_inter15 = Achievement(id=654104, badge=751084, points=10,
 	title="Aim Trainer",
-	description="Complete Intermediate mission 15 with a score of 25,000 or higher")
+	description="Complete Intermediate Mission 15 with a score of 25,000 or higher")
 ach_mission_inter15.add_core(mission_complete(1, 14))
 ach_mission_inter15.add_core([
 	mem.total_score >= value(25000)
 ])
 ach_set.add_achievement(ach_mission_inter15)
 
-ach_mission_advanced3 = Achievement(id=654105, badge=0, points=5,
+ach_mission_advanced3 = Achievement(id=654105, badge=751086, points=10,
 	title="Immortal Samurai",
-	description="Complete Advanced mission 3 with more than 25 points without dying")
+	description="Complete Advanced Mission 3 with more than 25 points without dying")
 ach_mission_advanced3.add_core(mission_complete(2, 2, True))
 ach_mission_advanced3.add_core([
 	player_char_data(mem.offsets["Score"]) > value(25),
@@ -373,18 +373,18 @@ ach_mission_advanced3.add_core([
 ])
 ach_set.add_achievement(ach_mission_advanced3)
 
-ach_mission_advanced7 = Achievement(id=654106, badge=0, points=3,
+ach_mission_advanced7 = Achievement(id=654106, badge=751088, points=3,
 	title="Very Important Patron",
-	description="Complete Advanced mission 7 without the hostage taking damage")
+	description="Complete Advanced Mission 7 without the hostage taking damage")
 ach_mission_advanced7.add_core(mission_complete(2, 6, True))
 ach_mission_advanced7.add_core([
-	reset_if(delta(mem.time_remaining) - mem.time_remaining == value(300))
+	reset_if(delta(mem.time_remaining) - mem.time_remaining == value(301))
 ])
 ach_set.add_achievement(ach_mission_advanced7)
 
-ach_mission_advanced9 = Achievement(id=654107, badge=0, points=10,
+ach_mission_advanced9 = Achievement(id=654107, badge=751089, points=10,
 	title="Unsafe Working Conditions",
-	description="Complete Advanced mission 9 in under 45 seconds without firing a weapon")
+	description="Complete Advanced Mission 9 in under 45 seconds without firing a weapon")
 ach_mission_advanced9.add_core(mission_complete(2, 8, True))
 ach_mission_advanced9.add_core([
 	reset_if(mem.current_time >= value(2700)),
@@ -394,18 +394,18 @@ ach_mission_advanced9.add_core([
 ])
 ach_set.add_achievement(ach_mission_advanced9)
 
-ach_mission_advanced11 = Achievement(id=654108, badge=0, points=10,
+ach_mission_advanced11 = Achievement(id=654108, badge=751091, points=10,
 	title="Nocturnal Predator",
-	description="Complete Advanced mission 11 without acquiring Noctovision")
+	description="Complete Advanced Mission 11 without acquiring Noctovision")
 ach_mission_advanced11.add_core(mission_complete(2, 10, True))
 ach_mission_advanced11.add_core([
 	reset_if(mem.goggles["Nocto"] == value(1))
 ])
 ach_set.add_achievement(ach_mission_advanced11)
 
-ach_mission_advanced12 = Achievement(id=654840, badge=0, points=10,
+ach_mission_advanced12 = Achievement(id=654840, badge=751092, points=10,
 	title="Ancient Angles",
-	description="Complete Advanced mission 12 without taking damage and firing no more than 4 shots")
+	description="Complete Advanced Mission 12 without taking damage and firing no more than 4 shots")
 ach_mission_advanced12.add_core(mission_complete(2, 11, True))
 ach_mission_advanced12.add_core([
 	reset_if(player_weapon_data(mem.offsets["Shots"]["Primary"]) > value(4)),
@@ -414,9 +414,9 @@ ach_mission_advanced12.add_core([
 ])
 ach_set.add_achievement(ach_mission_advanced12)
 
-ach_mission_advanced13 = Achievement(id=654109, badge=0, points=10,
+ach_mission_advanced13 = Achievement(id=654109, badge=751093, points=10,
 	title="Kill Unconfirmed",
-	description="Complete Advanced mission 13 while only gaining points from kills")
+	description="Complete Advanced Mission 13 while only gaining points from kills")
 ach_mission_advanced13.add_core(mission_complete(2, 12, True))
 ach_mission_advanced13.add_core([
 	remember(player_char_data(mem.offsets["Score"])),
@@ -424,9 +424,9 @@ ach_mission_advanced13.add_core([
 ])
 ach_set.add_achievement(ach_mission_advanced13)
 
-ach_mission_advanced14 = Achievement(id=654936, badge=0, points=10,
+ach_mission_advanced14 = Achievement(id=654936, badge=751094, points=10,
 	title="The Architect",
-	description="Complete Advanced mission 14 without dropping a combo")
+	description="Complete Advanced Mission 14 without dropping a combo")
 ach_mission_advanced14.add_core(mission_complete(2, 13, True))
 ach_mission_advanced14.add_core([
 	remember(delta(player_char_data(mem.offsets["Combo Timer"]))),
@@ -435,9 +435,9 @@ ach_mission_advanced14.add_core([
 ])
 ach_set.add_achievement(ach_mission_advanced14)
 
-ach_mission_advanced15 = Achievement(id=654110, badge=0, points=25,
+ach_mission_advanced15 = Achievement(id=654110, badge=751095, points=25,
 	title="The Ultimate Weapon: Yourself",
-	description="Complete Advanced mission 15 with a score of 50,000 or higher")
+	description="Complete Advanced Mission 15 with a score of 50,000 or higher")
 ach_mission_advanced15.add_core(mission_complete(2, 14))
 ach_mission_advanced15.add_core([
 	mem.total_score >= value(50000)
@@ -477,13 +477,14 @@ def vs_mode_finish(map_val: Optional[int] = None, use_trigger: bool = False):
 
 DIFF_MAP = {1: 0, 2: 3, 3: 7}
 def vs_mode_slots(slot: int, cpus: int = 3,
-	level: Optional[int] = None, use_trigger: bool = False):
+	level: Optional[int] = None, use_trigger: bool = False,
+	non_team: bool = True):
 	logic = []
 
 	rem_slots = [0, 1, 2, 3]
 	rem_slots.pop(slot)
 
-	logic.extend([mem.ports[slot] == value(0x0)]),
+	logic.extend([mem.ports[slot] != value(0xff)]),
 
 	#if use_trigger:
 	#	logic.extend([trigger(mem.match.position[0] == value(slot))])
@@ -513,11 +514,17 @@ def vs_mode_slots(slot: int, cpus: int = 3,
 					
 			logic.extend([(value(0) == value(1)).with_hits(cpus)])
 
+	if non_team:
+		for i in rem_slots:
+			logic.extend([
+				mem.vs.players["Human"][slot].team != mem.vs.players["CPU"][i].team
+			])
+
 	return logic
 
-ach_vs_1v1 = Achievement(id=654111, badge=0, points=5,
+ach_vs_1v1 = Achievement(id=654111, badge=751097, points=5,
 	title="Totally Accurate Gladiatorial Simulator",
-	description=("Win a match in Vs. Mode on Colosseum against a single "
+	description=("Win a match in Vs. mode on Colosseum against a single "
 		"Level 3 CPU opponent using only your primary weapon"))
 ach_vs_1v1.add_core([
 	vs_mode_finish(map_val=MAPS["Colosseum"], use_trigger=True)
@@ -526,18 +533,18 @@ for i in range(4):
 	ach_vs_1v1.add_alt([
 		vs_mode_slots(slot=i, level=3, cpus=1),
 		trigger(mem.match.position[0] == value(i)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].weapon["Grenade"]["Shots"] > value(0)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].weapon["Rocket"]["Shots"] > value(0)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].weapon["Special"]["Shots"] > value(0))
 	])
 ach_set.add_achievement(ach_vs_1v1)
 
-ach_vs_vulture = Achievement(id=654112, badge=0, points=10,
+ach_vs_vulture = Achievement(id=654112, badge=751102, points=10,
 	title="Just an Innocent Tourist",
-	description=("Win a match in Vs. Mode on Asian Ruins "
+	description=("Win a match in Vs. mode on Asian Ruins "
 		"against three Level 3 CPU opponents without killing"))
 ach_vs_vulture.add_core([
 	vs_mode_finish(map_val=MAPS["Asian Ruins"], use_trigger=True)
@@ -546,14 +553,14 @@ for i in range(4):
 	ach_vs_vulture.add_alt([
 		vs_mode_slots(slot=i, level=3),
 		trigger(mem.match.position[0] == value(i)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].kills > delta(mem.characters[i].kills))
 	])
 ach_set.add_achievement(ach_vs_vulture)
 
-ach_vs_domination = Achievement(id=654113, badge=0, points=5,
+ach_vs_domination = Achievement(id=654113, badge=751098, points=5,
 	title="One for the History Books",
-	description=("Score 45 points in less than 5 minutes in Vs. Mode on "
+	description=("Score 45 points in less than 5 minutes in Vs. mode on "
 		"Library against a single Level 3 CPU opponent"))
 ach_vs_domination.add_core([
 	VS_MODE_BASE,
@@ -573,11 +580,11 @@ for i in range(4):
 	])
 ach_set.add_achievement(ach_vs_domination)
 
-ach_vs_photon = Achievement(id=654114, badge=0, points=5,
+ach_vs_photon = Achievement(id=654114, badge=751101, points=5,
 	title="Priceless Canvas Trampolines",
 	description=("Win a match in Vs. mode on Art Museum using only "
 		"the Photon Torpedo against three Level 3 CPU opponents "
-		" equipped with the Photon Torpedo"))
+		"also equipped with the Photon Torpedo"))
 ach_vs_photon.add_core([
 	vs_mode_finish(map_val=MAPS["Art Museum"], use_trigger=True)
 ])
@@ -586,23 +593,25 @@ for i in range(4):
 	rem_slots = [0, 1, 2, 3]
 	rem_slots.pop(i)
 
-	cpu_weapon_check = [(mem.vs.players["CPU"][i].rocket == value(0xa)) for i in rem_slots]
+	cpu_weapon_check = [
+		(mem.vs.players["CPU"][i].rocket == value(0xa))
+		for i in rem_slots]
 
 	ach_vs_photon.add_alt([
 		vs_mode_slots(slot=i, level=3, cpus=3),
 		mem.vs.players["Human"][i].rocket == value(0xa),
 		cpu_weapon_check,
 		trigger(mem.match.position[0] == value(i)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].weapon["Primary"]["Shots"] > value(0)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].weapon["Grenade"]["Shots"] > value(0))
 	])
 ach_set.add_achievement(ach_vs_photon)
 
-ach_vs_1v3 = Achievement(id=654115, badge=0, points=10,
+ach_vs_1v3 = Achievement(id=654115, badge=751103, points=10,
 	title="Castle Siege",
-	description=("Win a match in Vs. Mode on Old Castle against three "
+	description=("Win a match in Vs. mode on Old Castle against three "
 		"Level 3 CPU opponents who are on the same team"))
 ach_vs_1v3.add_core([
 	vs_mode_finish(map_val=MAPS["Old Castle"]),
@@ -613,7 +622,7 @@ for i in range(4):
 	rem_slots.pop(i)
 
 	ach_vs_1v3.add_alt([
-		vs_mode_slots(slot=i, level=3, cpus=3),
+		vs_mode_slots(slot=i, level=3, cpus=3, non_team=False),
 		mem.vs.players["Human"][i].team != mem.vs.players["CPU"][rem_slots[0]].team,
 		mem.vs.players["CPU"][rem_slots[0]].team == mem.vs.players["CPU"][rem_slots[1]].team,
 		mem.vs.players["CPU"][rem_slots[1]].team == mem.vs.players["CPU"][rem_slots[2]].team,
@@ -621,9 +630,9 @@ for i in range(4):
 	])
 ach_set.add_achievement(ach_vs_1v3)
 
-ach_vs_powerup = Achievement(id=654116, badge=0, points=5,
+ach_vs_powerup = Achievement(id=654116, badge=751099, points=5,
 	title="M-M-M-Monster Kill!",
-	description=("In a Vs. Mode match against three Level 3 CPU opponents, "
+	description=("In a Vs. mode match against three Level 3 CPU opponents, "
 		"get 5 kills while under the effects of a single Power Up"))
 ach_vs_powerup.add_core([
 	VS_MODE_BASE
@@ -631,17 +640,17 @@ ach_vs_powerup.add_core([
 for i in range(4):
 	ach_vs_powerup.add_alt([
 		vs_mode_slots(slot=i, level=3, cpus=3),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_next_if(mem.characters[i].powerup == value(0)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		(mem.characters[i].kills > delta(mem.characters[i].kills)).with_hits(5),
 	])
 ach_set.add_achievement(ach_vs_powerup)
 
-ach_vs_melee = Achievement(id=656361, badge=0, points=5,
-	title="Holding on to Tradition",
-	description=("Win a match in Vs. Mode on Oedo using only the Enemy's Bat "
-		" against three Level 3 CPU opponents"))
+ach_vs_melee = Achievement(id=656361, badge=751100, points=5,
+	title="Holding On to Tradition",
+	description=("Win a match in Vs. mode on Oedo using only the Enemy's Bat "
+		"against three Level 3 CPU opponents"))
 ach_vs_melee.add_core([
 	vs_mode_finish(map_val=MAPS["Oedo"], use_trigger=True)
 ])
@@ -650,34 +659,48 @@ for i in range(4):
 		vs_mode_slots(slot=i, level=3, cpus=3),
 		mem.vs.players["Human"][i].primary == value(0x4),
 		trigger(mem.match.position[0] == value(i)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].weapon["Grenade"]["Shots"] > value(0)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].weapon["Rocket"]["Shots"] > value(0)),
-		and_next(mem.ports[i] == value(0x0)),
+		and_next(mem.ports[i] != value(0xff)),
 		reset_if(mem.characters[i].weapon["Special"]["Shots"] > value(0))
 	])
 ach_set.add_achievement(ach_vs_melee)
+
+
+###########
+# Misc
+
+ach_misc_rocketjump = Achievement(id=656572, badge=751104, points=1,
+	title="Everyone Jumps Faster with a Rocket",
+	description="Perform a rocket jump")
+ach_misc_rocketjump.add_core([
+	mem.game_state == value(0x2b),
+	delta(mem.primary_port * mem.offsets["Character"] >> bit2(mem.base["Character"] + 0x4d0)) == value(0),
+	mem.primary_port * mem.offsets["Character"] >> bit2(mem.base["Character"] + 0x4d0) == value(1)
+])
+ach_set.add_achievement(ach_misc_rocketjump)
 
 ###############
 # Leaderboards
 
 # Arcade leaderboards
 lb_arcade_score = [ # ID, Course, Difficulty
-	(0, 0, 1),
-	(0, 0, 3),
-	(0, 1, 1),
-	(0, 1, 3),
-	(0, 2, 1),
-	(0, 2, 3),
-	(0, 3, 1),
-	(0, 3, 3)
+	(179626, 0, 1),
+	(179627, 0, 3),
+	(179628, 1, 1),
+	(179629, 1, 3),
+	(179630, 2, 1),
+	(179631, 2, 3),
+	(179632, 3, 1),
+	(179633, 3, 3)
 ]
 for id, course, difficulty in lb_arcade_score:
 	lb = Leaderboard(id=id,
 		title=(f"Arcade Score - {ARCADE_COURSE[course]} "
 			f"({DIFFICULTY[difficulty]})"),
-		description=(f"Get the highest score in the {ARCADE_COURSE[course]} "
+		description=(f"Get the highest score on the {ARCADE_COURSE[course]} "
 			f"course on {DIFFICULTY[difficulty]} difficulty"))
 	lb.set_start(
 		[ # Core
@@ -699,14 +722,14 @@ for id, course, difficulty in lb_arcade_score:
 	ach_set.add_leaderboard(lb)
 
 lb_arcade_speed = [ # ID, Course, Difficulty
-	(0, 0, 1),
-	(0, 0, 3),
-	(0, 1, 1),
-	(0, 1, 3),
-	(0, 2, 1),
-	(0, 2, 3),
-	(0, 3, 1),
-	(0, 3, 3)
+	(179634, 0, 1),
+	(179635, 0, 3),
+	(179636, 1, 1),
+	(179637, 1, 3),
+	(179638, 2, 1),
+	(179639, 2, 3),
+	(179640, 3, 1),
+	(179641, 3, 3)
 ]
 for id, course, difficulty in lb_arcade_speed:
 	lb = Leaderboard(id=id, format=LeaderboardFormat.FRAMES,
@@ -730,52 +753,53 @@ for id, course, difficulty in lb_arcade_speed:
 
 # Mission leaderboards
 lb_missions = [ # ID, Tier, Mission
-	(0, 0, 1),
-	(0, 0, 2),
-	(0, 0, 3),
-	(0, 0, 4),
-	(0, 0, 5),
-	(0, 0, 6),
-	(0, 0, 7),
-	(0, 0, 8),
-	(0, 0, 9),
-	(0, 0, 10),
-	(0, 0, 11),
-	(0, 0, 12),
-	(0, 0, 13),
-	(0, 0, 14),
-	(0, 0, 15),
-	(0, 1, 1),
-	(0, 1, 2),
-	(0, 1, 3),
-	(0, 1, 4),
-	(0, 1, 5),
-	(0, 1, 6),
-	(0, 1, 7),
-	(0, 1, 8),
-	(0, 1, 9),
-	(0, 1, 10),
-	(0, 1, 11),
-	(0, 1, 12),
-	(0, 1, 13),
-	(0, 1, 14),
-	(0, 1, 15),
-	(0, 2, 1),
-	(0, 2, 2),
-	(0, 2, 3),
-	(0, 2, 4),
-	(0, 2, 5),
-	(0, 2, 6),
-	(0, 2, 7),
-	(0, 2, 8),
-	(0, 2, 9),
-	(0, 2, 10),
-	(0, 2, 11),
-	(0, 2, 12),
-	(0, 2, 13),
-	(0, 2, 14),
-	(0, 2, 15)
+	(179642, 0, 1),
+	(179643, 0, 2),
+	(179644, 0, 3),
+	(179645, 0, 4),
+	(179646, 0, 5),
+	(179647, 0, 6),
+	(179648, 0, 7),
+	(179649, 0, 8),
+	(179650, 0, 9),
+	(179651, 0, 10),
+	(179652, 0, 11),
+	(179653, 0, 12),
+	(179654, 0, 13),
+	(179655, 0, 14),
+	(179656, 0, 15),
+	(179657, 1, 1),
+	(179658, 1, 2),
+	(179659, 1, 3),
+	(179660, 1, 4),
+	(179661, 1, 5),
+	(179662, 1, 6),
+	(179663, 1, 7),
+	(179664, 1, 8),
+	(179665, 1, 9),
+	(179666, 1, 10),
+	(179667, 1, 11),
+	(179668, 1, 12),
+	(179669, 1, 13),
+	(179670, 1, 14),
+	(179671, 1, 15),
+	(179672, 2, 1),
+	(179673, 2, 2),
+	(179674, 2, 3),
+	(179675, 2, 4),
+	(179676, 2, 5),
+	(179677, 2, 6),
+	(179678, 2, 7),
+	(179679, 2, 8),
+	(179680, 2, 9),
+	(179681, 2, 10),
+	(179682, 2, 11),
+	(179683, 2, 12),
+	(179684, 2, 13),
+	(179685, 2, 14),
+	(180695, 2, 15)
 ]
+
 for id, tier, number in lb_missions:
 	lb = Leaderboard(id=id, title=f"Mission - {MISSION_TIER[tier]} {number}",
 		description=(f"Get the highest score on {MISSION_TIER[tier]} {number}"
